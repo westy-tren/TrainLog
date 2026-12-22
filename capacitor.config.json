@@ -1,0 +1,11 @@
+{
+  "appId": "com.westy.trainlog",
+  "appName": "TrainLog",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#111214"
+  }
+}
