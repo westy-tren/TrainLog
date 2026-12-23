@@ -5,7 +5,7 @@
   "bundledWebRuntime": false,
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 1500,
+      "launchShowDuration": 0,
       "launchAutoHide": true,
       "backgroundColor": "#080809",
       "showSpinner": false,

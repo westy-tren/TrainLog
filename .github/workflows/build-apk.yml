@@ -22,10 +22,31 @@ jobs:
         run: npm install
       - name: Create Android project
         run: npx cap add android
+      - name: Use permanent signing key
+        run: |
+          cat >> android/app/build.gradle <<'EOF'
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file('../../keys/debug.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+          }
+          EOF
       - name: Generate app icon and splash screen
         run: npx capacitor-assets generate --android
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Fix stretched launch screen
+        run: |
+          res=android/app/src/main/res
+          mkdir -p $res/drawable
+          echo '<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#080809"/></shape>' > $res/drawable/launch_bg.xml
+          sed -i 's|@drawable/splash</item>|@drawable/launch_bg</item><item name="windowSplashScreenBackground">#080809</item>|' $res/values/styles.xml
+          grep -q launch_bg $res/values/styles.xml
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
