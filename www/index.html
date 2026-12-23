@@ -16,7 +16,11 @@ input,select{width:100%;padding:12px;background:#111316;border:1px solid var(--l
 nav{position:fixed;bottom:0;left:0;right:0;background:#17191d;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
 nav button{background:transparent;color:var(--muted);padding:7px 5px;font-size:11px;min-width:60px}nav button.active{color:var(--accent)}nav svg{display:block;width:24px;height:24px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 *{-webkit-tap-highlight-color:transparent}button{-webkit-user-select:none;user-select:none}button:focus:not(:focus-visible){outline:0}button:active{opacity:.7}
-#splash{position:fixed;inset:0;z-index:2000;background:#080809;transition:opacity .3s}#splash img{display:block;width:100%;height:100%;object-fit:cover}
+#splash{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at 50% 45%,#2a1a0d,#080809 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vmin;transition:opacity .45s}#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:62vmin;max-width:320px;fill:#fff;overflow:visible;animation:lift .6s 1.4s}#splash .l{animation:inl .7s .2s cubic-bezier(.2,1.5,.4,1) both}#splash .r{animation:inr .7s .2s cubic-bezier(.2,1.5,.4,1) both}
+#splash .bar{transform-origin:center;animation:grow .5s both}#splash path{stroke:#ff8a24;stroke-width:11;stroke-dasharray:90;animation:draw .5s .8s both}
+#splash b{font:italic 900 clamp(30px,11vmin,54px) system-ui;animation:up .5s 1s both}#splash b span{color:var(--accent)}#splash i{width:40vmin;max-width:220px;height:4px;border-radius:4px;background:var(--accent);transform-origin:left;animation:grow 2.6s .2s both}
+@keyframes inl{from{transform:translateX(-90px);opacity:0}}@keyframes inr{from{transform:translateX(90px);opacity:0}}@keyframes grow{from{transform:scaleX(0)}}@keyframes draw{from{stroke-dashoffset:90}}@keyframes up{from{transform:translateY(20px);opacity:0}}@keyframes lift{50%{transform:translateY(-10px) scale(1.05)}}
 .item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:11px;color:var(--accent);background:#3a281b;padding:5px 8px;border-radius:20px}
 .setrow{display:grid;grid-template-columns:36px 1fr 1fr 34px;gap:7px;align-items:center;margin:8px 0}.setrow input{margin:0;padding:9px;text-align:center}.check{width:30px;height:30px;padding:0}
 small{color:var(--muted)}.empty{text-align:center;padding:25px;color:var(--muted)}
@@ -29,8 +33,8 @@ small{color:var(--muted)}.empty{text-align:center;padding:25px;color:var(--muted
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body>
-<div id="splash"><img src="splash.jpg" alt=""></div>
-<script>setTimeout(()=>{const s=document.getElementById('splash');s.style.opacity=0;setTimeout(()=>s.remove(),300)},1200)</script>
+<div id="splash" onclick="this.classList.add('out')"><svg viewBox="0 0 200 100"><path d="M78 88L122 12"/><rect class="bar" x="55" y="44" width="90" height="12" rx="3"/><g class="l"><rect x="20" y="35" width="10" height="30" rx="4"/><rect x="33" y="22" width="14" height="56" rx="5"/><rect x="50" y="10" width="15" height="80" rx="6"/></g><g class="r"><rect x="170" y="35" width="10" height="30" rx="4"/><rect x="153" y="22" width="14" height="56" rx="5"/><rect x="135" y="10" width="15" height="80" rx="6"/></g></svg><b>TRAIN<span>LOG</span></b><i></i></div>
+<script>addEventListener('load',()=>{const s=document.getElementById('splash');setTimeout(()=>s.classList.add('out'),3000);setTimeout(()=>s.remove(),3500)})</script>
 <header><div><h1>TRAIN<span>LOG</span></h1><div class="sub">ТВОЙ ТРЕНИРОВОЧНЫЙ ДНЕВНИК</div></div><div class="tag">PROGRESS</div></header>
 <main>
 <section id="home" class="page active">
@@ -90,5 +94,4 @@ function stopTimer(){clearInterval(timerInt);remaining=90;tick()}
 function tick(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();
-</script></body></html>
-</script></body></html>
+</script><script src="features.js"></script></body></html>
