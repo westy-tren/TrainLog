@@ -94,4 +94,4 @@ function stopTimer(){clearInterval(timerInt);remaining=90;tick()}
 function tick(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();
-</script><script src="features.js"></script></body></html>
+</script><script src="features.js"></script><script src="greek.js"></script><script src="editor.js"></script></body></html>

@@ -44,8 +44,8 @@ jobs:
         run: |
           res=android/app/src/main/res
           mkdir -p $res/drawable
-          echo '<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#080809"/></shape>' > $res/drawable/launch_bg.xml
-          sed -i 's|@drawable/splash</item>|@drawable/launch_bg</item><item name="windowSplashScreenBackground">#080809</item>|' $res/values/styles.xml
+          echo '<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#eceef2"/></shape>' > $res/drawable/launch_bg.xml
+          sed -i 's|@drawable/splash</item>|@drawable/launch_bg</item><item name="windowSplashScreenBackground">#eceef2</item>|' $res/values/styles.xml
           grep -q launch_bg $res/values/styles.xml
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
