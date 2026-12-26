@@ -30,7 +30,7 @@ script.src='https://telegram.org/js/telegram-web-app.js';
 script.onload=()=>{
   const tg=Telegram.WebApp;tg.ready();tg.expand();
   if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes();
-  if(tg.isVersionAtLeast('6.9')){tg.setHeaderColor('#eceef2');tg.setBackgroundColor('#eceef2');sync(tg.CloudStorage)}
+  if(tg.isVersionAtLeast('6.9')){tg.setHeaderColor('#eceef2');tg.setBackgroundColor('#eceef2');if(!localStorage.getItem('tl_auth'))sync(tg.CloudStorage)}
   exportData=()=>navigator.clipboard.writeText(JSON.stringify(db)).then(()=>showToast('Копия скопирована, вставь в «Избранное»'),()=>showToast('Не удалось скопировать'));
 };
 document.head.append(script);
